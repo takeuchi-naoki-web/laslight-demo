@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laslight（ラスライト）は宝塚市の隠れ家プライベートネイルサロン。丁寧なカウンセリングと繊細なネイルアートで、大切な日常に彩りを。">
+  <title>Laslight | 宝塚市 プライベートネイルサロン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: hsl(38, 18%, 97%);
+      --color-bg-warm: hsl(35, 20%, 94%);
+      --color-surface: hsl(35, 15%, 91%);
+      --color-surface-dark: hsl(30, 12%, 85%);
+      --color-text-primary: hsl(25, 12%, 18%);
+      --color-text-secondary: hsl(25, 8%, 42%);
+      --color-text-muted: hsl(25, 5%, 62%);
+      --color-accent: hsl(20, 35%, 52%);
+      --color-accent-light: hsl(20, 30%, 78%);
+      --color-gold: hsl(42, 48%, 52%);
+      --color-gold-light: hsl(42, 40%, 88%);
+      --color-white: hsl(35, 25%, 99%);
+      --font-heading: 'Cormorant Garamond', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-fast: all 0.2s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--color-bg); color: var(--color-text-primary); font-family: var(--font-body); font-weight: 300; line-height: 1.8; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; transition: var(--transition-smooth); }
+    .nav.scrolled { background: hsla(38, 18%, 97%, 0.92); backdrop-filter: blur(12px); padding: 1rem 3rem; border-bottom: 1px solid var(--color-surface); }
+    .nav-logo { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 400; letter-spacing: 0.15em; color: var(--color-text-primary); text-decoration: none; }
+    .nav-logo span { color: var(--color-accent); }
+    .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+    .nav-links a { font-size: 0.78rem; letter-spacing: 0.18em; color: var(--color-text-secondary); text-decoration: none; text-transform: uppercase; transition: var(--transition-fast); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--color-accent); transition: var(--transition-smooth); }
+    .nav-links a:hover { color: var(--color-text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero { position: relative; height: 100vh; min-height: 700px; overflow: hidden; display: flex; align-items: flex-end; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: heroZoom 12s ease-out forwards; }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.0); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, hsla(25,12%,10%,0.72) 0%, hsla(25,12%,10%,0.35) 50%, hsla(25,12%,10%,0.1) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 3rem 6rem; max-width: 700px; animation: fadeUp 1.2s ease 0.3s both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-accent-light); margin-bottom: 1rem; }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 300; line-height: 1.1; color: var(--color-white); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .hero-title em { font-style: italic; color: var(--color-accent-light); }
+    .hero-subtitle { font-size: 0.95rem; color: hsla(38,25%,95%,0.75); letter-spacing: 0.08em; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.9rem 2.2rem; background: transparent; border: 1px solid hsla(38,25%,95%,0.6); color: var(--color-white); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: var(--transition-smooth); }
+    .hero-cta:hover { background: var(--color-white); border-color: var(--color-white); color: var(--color-text-primary); gap: 1.2rem; }
+    .hero-scroll { position: absolute; bottom: 2rem; right: 3rem; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: hsla(38,25%,95%,0.5); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; }
+    .hero-scroll::after { content: ''; width: 1px; height: 50px; background: linear-gradient(to bottom, hsla(38,25%,95%,0.5), transparent); animation: scrollLine 2s ease infinite; }
+    @keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* COMMON */
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--color-accent); display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .section-label::before { content: ''; width: 2.5rem; height: 1px; background: var(--color-accent); }
+    .section-title { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; line-height: 1.2; letter-spacing: 0.03em; margin-bottom: 1.5rem; }
+    .section-body { font-size: 0.92rem; color: var(--color-text-secondary); max-width: 560px; line-height: 2; }
+
+    /* ABOUT */
+    .about { background: var(--color-bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-image-wrap { position: relative; }
+    .about-image-wrap img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .about-image-accent { position: absolute; bottom: -1.5rem; right: -1.5rem; width: 60%; aspect-ratio: 1; background: var(--color-gold-light); z-index: -1; }
+    .about-values { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .about-value-item { display: flex; align-items: flex-start; gap: 1rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--color-surface); }
+    .about-value-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .about-value-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--color-gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .about-value-title { font-size: 0.85rem; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.2rem; }
+    .about-value-text { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.7; }
+
+    /* SERVICES */
+    .services { background: var(--color-bg-warm); }
+    .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .service-card { position: relative; overflow: hidden; cursor: pointer; }
+    .service-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .service-card:hover img { transform: scale(1.06); }
+    .service-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, hsla(25,20%,10%,0.75) 0%, transparent 55%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8rem 1.5rem; }
+    .service-card-label { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-accent-light); margin-bottom: 0.5rem; }
+    .service-card-name { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 400; color: var(--color-white); line-height: 1.2; margin-bottom: 0.4rem; }
+    .service-card-price { font-size: 0.8rem; color: hsla(38,25%,95%,0.7); }
+    .service-card.large { grid-column: span 2; }
+    .service-card.large img { aspect-ratio: 16/9; }
+
+    /* MENU */
+    .menu { background: var(--color-bg); }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .menu-category-title { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 400; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-surface-dark); }
+    .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--color-surface); transition: var(--transition-fast); }
+    .menu-item:hover { padding-left: 0.5rem; }
+    .menu-item-name { font-size: 0.88rem; color: var(--color-text-secondary); }
+    .menu-item-name small { display: block; font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.15rem; }
+    .menu-item-price { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 500; color: var(--color-accent); white-space: nowrap; margin-left: 1rem; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--color-bg-warm); text-align: center; }
+    .testimonials-header { margin-bottom: 4rem; }
+    .testimonials-header .section-label { justify-content: center; }
+    .testimonials-header .section-label::before { display: none; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: left; }
+    .testimonial-card { background: var(--color-white); padding: 2.5rem; }
+    .testimonial-quote { font-family: var(--font-heading); font-size: 4rem; line-height: 1; color: var(--color-gold-light); margin-bottom: 1rem; display: block; }
+    .testimonial-text { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.9; margin-bottom: 1.5rem; }
+    .testimonial-stars { display: flex; gap: 3px; margin-bottom: 0.8rem; color: var(--color-gold); font-size: 0.85rem; }
+    .testimonial-author { font-size: 0.78rem; color: var(--color-text-muted); letter-spacing: 0.08em; }
+
+    /* CONTACT */
+    .contact { background: var(--color-text-primary); color: var(--color-white); padding: 7rem 2rem; }
+    .contact-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .contact .section-label { color: var(--color-accent-light); }
+    .contact .section-label::before { background: var(--color-accent-light); }
+    .contact .section-title { color: var(--color-white); }
+    .contact-info-list { list-style: none; margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-info-icon { width: 34px; height: 34px; border: 1px solid hsla(38,25%,95%,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-info-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(38,25%,95%,0.45); margin-bottom: 0.3rem; }
+    .contact-info-value { font-size: 0.9rem; color: hsla(38,25%,95%,0.85); line-height: 1.7; }
+    .hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.5rem; font-size: 0.85rem; }
+    .hours-day { color: hsla(38,25%,95%,0.5); }
+    .hours-time { color: hsla(38,25%,95%,0.85); }
+    .contact-booking { padding-top: 2rem; }
+    .contact-booking .section-body { color: hsla(38,25%,95%,0.6); max-width: 100%; margin-bottom: 2.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1.1rem 2.8rem; background: var(--color-accent); color: var(--color-white); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: var(--transition-smooth); }
+    .btn-primary:hover { background: var(--color-accent-light); color: var(--color-text-primary); gap: 1.2rem; }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1.1rem 2.8rem; background: transparent; color: hsla(38,25%,95%,0.7); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: 1px solid hsla(38,25%,95%,0.3); cursor: pointer; transition: var(--transition-smooth); margin-top: 1rem; }
+    .btn-secondary:hover { border-color: var(--color-accent-light); color: var(--color-accent-light); }
+
+    /* FOOTER */
+    footer { background: hsl(25,14%,11%); padding: 3rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 400; letter-spacing: 0.15em; color: hsla(38,25%,95%,0.6); text-decoration: none; }
+    .footer-copy { font-size: 0.72rem; color: hsla(38,25%,95%,0.3); letter-spacing: 0.1em; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav { padding: 1.2rem 1.5rem; }
+      .nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 1.5rem 5rem; }
+      .about-grid, .services-header, .menu-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .service-card.large { grid-column: span 2; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card.large { grid-column: span 1; }
+      .service-card.large img { aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" role="navigation" aria-label="メインナビゲーション">
+    <a href="#" class="nav-logo">Las<span>light</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" aria-label="ヒーローセクション">
+    <img src="laslight_hero.jpg" alt="Laslightのプライベートネイルサロン、温かみのある日本的な空間" class="hero-image">
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Private Nail Salon · 宝塚市</p>
+      <h1 class="hero-title">指先に宿る、<br><em>静かな光。</em></h1>
+      <p class="hero-subtitle">Laslight — 宝塚の隠れ家で贈る、一対一の特別な時間</p>
+      <a href="#contact" class="hero-cta" id="hero-cta-btn">
+        ご予約のご相談
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img src="laslight_interior.jpg" alt="Laslightのサロン内装。木のぬくもりあふれるプライベートな空間">
+          <div class="about-image-accent" aria-hidden="true"></div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="section-label">About Laslight</p>
+          <h2 class="section-title">あなただけの<br>プライベートな空間で</h2>
+          <p class="section-body">Laslightは、宝塚市に佇む完全予約制のプライベートネイルサロンです。慌ただしい日常から離れ、ゆっくりと自分自身と向き合える時間を。丁寧なカウンセリングから施術まで、担当者が一対一で心を込めてお迎えします。</p>
+          <div class="about-values">
+            <div class="about-value-item">
+              <div class="about-value-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(42,48%,52%)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="about-value-title">完全予約制・マンツーマン対応</p>
+                <p class="about-value-text">他のお客様と重なることのない、贅沢な一対一の施術時間をご提供します。</p>
+              </div>
+            </div>
+            <div class="about-value-item">
+              <div class="about-value-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(42,48%,52%)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p class="about-value-title">爪に優しい丁寧な施術</p>
+                <p class="about-value-text">爪の健康を第一に考えた施術で、長く美しい指先をキープできます。</p>
+              </div>
+            </div>
+            <div class="about-value-item">
+              <div class="about-value-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(42,48%,52%)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <p class="about-value-title">Googleマップ評価 4.5★</p>
+                <p class="about-value-text">来店いただいたお客様から高い評価をいただいています。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="reveal">
+          <p class="section-label">Our Services</p>
+          <h2 class="section-title">こだわりの<br>ネイルメニュー</h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="section-body">季節のトレンドを取り入れながら、お客様一人ひとりの個性と指先の美しさを引き立てるデザインをご提案。シンプルな一色塗りから繊細なアートまで、幅広くご対応します。</p>
+        </div>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card large">
+          <img src="laslight_hero.jpg" alt="ジェルネイル施術の様子">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Most Popular</span>
+            <p class="service-card-name">ジェルネイル</p>
+            <p class="service-card-price">光沢感と持ちの良さを兼ね備えた人気メニュー</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="laslight_service1.jpg" alt="フラワーアートネイル">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Nail Art</span>
+            <p class="service-card-name">アートネイル</p>
+            <p class="service-card-price">季節のトレンドデザイン</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="laslight_service2.jpg" alt="フレンチネイル・ゴールドアクセント">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Classic</span>
+            <p class="service-card-name">フレンチネイル</p>
+            <p class="service-card-price">上品なクラシックスタイル</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="reveal" style="margin-bottom: 3.5rem;">
+        <p class="section-label">Menu &amp; Price</p>
+        <h2 class="section-title">メニュー・料金</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="reveal">
+          <h3 class="menu-category-title">ハンドネイル</h3>
+          <div>
+            <div class="menu-item"><div class="menu-item-name">ワンカラー <small>ジェルオフ込み</small></div><span class="menu-item-price">¥ 6,600〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">フレンチ／グラデーション <small>オフ込み</small></div><span class="menu-item-price">¥ 8,800〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">アートデザイン（5本） <small>フルアートフリーデザイン</small></div><span class="menu-item-price">¥ 11,000〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">フィルイン <small>リペア・付け替えなし</small></div><span class="menu-item-price">¥ 7,700〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">ジェルオフのみ</div><span class="menu-item-price">¥ 3,300〜</span></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <h3 class="menu-category-title">オプション・フットネイル</h3>
+          <div>
+            <div class="menu-item"><div class="menu-item-name">フットネイル（ワンカラー） <small>ペディキュア</small></div><span class="menu-item-price">¥ 7,700〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">ストーン・ネイルパーツ <small>1個あたり</small></div><span class="menu-item-price">¥ 110〜</span></div>
+            <div class="menu-item"><div class="menu-item-name">ハンドケア（保湿）</div><span class="menu-item-price">¥ 1,100</span></div>
+            <div class="menu-item"><div class="menu-item-name">爪補強トリートメント</div><span class="menu-item-price">¥ 2,200</span></div>
+          </div>
+          <p style="margin-top:1.8rem;font-size:0.75rem;color:var(--color-text-muted);line-height:1.8;">※ 価格は目安です。デザインの複雑さにより変動します。<br>※ 初回カウンセリング無料。お気軽にご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <p class="section-label">Customer Reviews</p>
+        <h2 class="section-title">お客様の声</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <span class="testimonial-quote">"</span>
+          <div class="testimonial-stars" aria-label="5つ星評価">★★★★★</div>
+          <p class="testimonial-text">完全プライベートな空間で、すごくリラックスできました。デザインの相談にも丁寧に乗ってくださって、想像以上に素敵な仕上がりに。また必ず来ます！</p>
+          <p class="testimonial-author">M.T. 様 · 30代女性</p>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <span class="testimonial-quote">"</span>
+          <div class="testimonial-stars" aria-label="5つ星評価">★★★★★</div>
+          <p class="testimonial-text">他のお客さんを気にせず、施術に集中できる環境が最高です。仕上がりも細かいところまで丁寧で、爪が傷まないのがうれしいです。</p>
+          <p class="testimonial-author">K.Y. 様 · 40代女性</p>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <span class="testimonial-quote">"</span>
+          <div class="testimonial-stars" aria-label="5つ星評価">★★★★★</div>
+          <p class="testimonial-text">宝塚でこんなに素敵なサロンがあるとは知りませんでした。雰囲気も落ち着いていてまるでカフェのよう。特別な時間を過ごせました。</p>
+          <p class="testimonial-author">A.O. 様 · 20代女性</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-label="ご予約・アクセス">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label">Access &amp; Hours</p>
+        <h2 class="section-title">アクセス・<br>営業時間</h2>
+        <ul class="contact-info-list">
+          <li class="contact-info-item">
+            <div class="contact-info-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="hsl(20,30%,78%)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <p class="contact-info-label">所在地</p>
+              <p class="contact-info-value">兵庫県宝塚市<br><small style="font-size:0.75rem;opacity:0.6;">（詳しくはご予約後にお知らせいたします）</small></p>
+            </div>
+          </li>
+          <li class="contact-info-item">
+            <div class="contact-info-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="hsl(20,30%,78%)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <p class="contact-info-label">営業時間（目安）</p>
+              <div class="hours-grid">
+                <span class="hours-day">火〜土</span><span class="hours-time">10:00 〜 19:00</span>
+                <span class="hours-day">日・月</span><span class="hours-time">定休日</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-booking reveal">
+        <p class="section-label">Reservation</p>
+        <h2 class="section-title">ご予約は<br>こちらから</h2>
+        <p class="section-body">初回カウンセリングは無料です。ご希望の日時やデザインのイメージなど、お気軽にご相談ください。一対一でじっくりとご要望をお伺いします。</p>
+        <div style="margin-top:2.5rem;display:flex;flex-direction:column;">
+          <a href="https://www.google.com/maps/place/Laslight/@34.809126,135.3467965,15z" target="_blank" rel="noopener noreferrer" class="btn-primary" id="reservation-btn">
+            Googleマップで予約する
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://www.google.com/maps/place/Laslight/@34.809126,135.3467965,15z" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="maps-btn">
+            Google マップで見る
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer role="contentinfo">
+    <a href="#" class="footer-logo">Laslight</a>
+    <p class="footer-copy">© 2025 Laslight. All rights reserved. · 宝塚市 プライベートネイルサロン</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
